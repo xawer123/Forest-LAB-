@@ -1,0 +1,2 @@
+'use strict';
+(async()=>{try{window.FL_INIT=await FLTransport.load();for(const src of ['data/pflanzen.js','assets/geo.js','assets/app.js'])await new Promise((ok,no)=>{let s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.body.append(s)});document.querySelector('#bootstatus').hidden=true}catch(e){const el=document.querySelector('#bootstatus');el.textContent='Start fehlgeschlagen: '+(e.message||'Datei nicht verfügbar.');let a=document.createElement('a');a.href='index.html';a.textContent=' · Zur Anmeldung / Demo';el.append(a);}})();

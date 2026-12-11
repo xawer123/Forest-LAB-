@@ -1,0 +1,64 @@
+OPTIONALER CLOUD-TEST — EINMALIG EINRICHTEN
+================================================
+Nur mit Berechtigung und gemeinsam mit einem Erziehungsberechtigten ein
+Backend-Konto einrichten. Falls die Nutzungsbedingungen des Anbieters ein
+Mindestalter verlangen, muss die verantwortliche erwachsene Person den
+Dienst betreiben. Keine realen Försterkonten oder sensiblen Daten verwenden.
+Die öffentliche Demo funktioniert ohne alle folgenden Schritte.
+
+1. Ein eigenes Supabase-Testprojekt anlegen (EU-Region wählen, sofern angeboten).
+   Anbieterbedingungen, Kostenlimits, Auftragsverarbeitung und Datenschutz prüfen.
+2. Supabase Dashboard > SQL Editor > New query. Den vollständigen Inhalt von
+   setup/SUPABASE.sql einfügen und einmal ausführen. Erzeugt forest_projects,
+   Row Level Security (RLS) und eine auf das eigene Konto begrenzte Löschfunktion.
+3. Authentication > Providers > Email: E-Mail-Anmeldung und Bestätigung aktivieren.
+   Passwortregeln auf mindestens 12 Zeichen setzen. Test-E-Mail-Versand und
+   Limits prüfen. Für echte Nutzung ist gegebenenfalls eigener SMTP erforderlich.
+4. Authentication > URL Configuration: Site URL auf die tatsächliche HTTPS-Adresse
+   der GitHub-Pages-Website setzen. Als zusätzliche erlaubte Redirect-URL die
+   vollständige Adresse von index.html eintragen, z.B.
+   https://DEINNAME.github.io/forest-lab/index.html
+   Nur genaue eigene Adressen zulassen, keine allgemeinen Wildcards.
+5. Im Supabase-Projekt die Project URL und den PUBLISHABLE key kopieren.
+   Ausschließlich die URL https://...supabase.co und sb_publishable_... verwenden.
+   KEIN secret key, KEIN service_role, KEIN Datenbankpasswort.
+6. In GitHub config.js öffnen > Stiftsymbol (Edit this file). Nur die beiden
+   öffentlichen Werte eintragen. cloudEnabled auf true setzen. Commit changes.
+7. Wenn Pages erfolgreich veröffentlicht ist: Startseite aufrufen, registrieren,
+   E-Mail bestätigen und mit Passwort anmelden. Nur freigegebene Testkonten.
+   Die Seite erfordert erneute Anmeldung, sobald das Zugriffstoken abläuft.
+   Passwort-Zurücksetzen ist noch nicht integriert; Testkonto ggf. im Dashboard
+   verwalten. Nicht mit einem anderswo genutzten Passwort testen.
+
+WO LIEGEN DIE DATEN?
+- GitHub: nur statische öffentliche Programmdateien und fiktive Testprofile.
+- Supabase Auth: E-Mail, Anzeigename (user_metadata), Passwortprüfwert und Sitzungen.
+- Supabase Postgres public.forest_projects: user_id, Projekt-JSON und Revision.
+- Browser: Sitzungstoken im sessionStorage; keine Klartextpasswörter gespeichert.
+  Demo-Projekte befinden sich im sessionStorage, Cloud-Projekte beim Backend.
+
+CHECKLISTE VOR ECHTEM BETRIEB (NICHT ERLEDIGT)
+[ ] Backend tatsächlich eingerichtet und E-Mail-Bestätigung getestet.
+[ ] RLS mit zwei unterschiedlichen Testkonten UND einem anonymen Client testen:
+    A darf A lesen/schreiben, B darf A nicht lesen/ändern/löschen; anon darf nichts.
+[ ] Serverbasierte Kontolöschung testen; Exporte, Backups und Löschfristen regeln.
+    Die Lösch-RPC akzeptiert die authentifizierte eigene Benutzer-ID; die
+    Passwortabfrage im Frontend ist kein serverseitig erzwungener Step-up.
+[ ] Zugriffstokens, XSS, Projektvalidierung, Missbrauchsschutz, Rate Limits und
+    Datenschutz von Importen durch unabhängige Sicherheitsprüfung überprüfen.
+[ ] Für Produktion eine eigene isolierte HTTPS-Origin und sichere serverseitige
+    Sitzungsverwaltung erwägen. GitHub-Projektseiten desselben Kontos teilen die
+    Origin; vertraue keinen anderen Skripten auf derselben Origin.
+[ ] Verantwortliche Stelle, Impressum soweit erforderlich, echte Datenschutzerklärung,
+    Rechtsgrundlagen, Auftragsverarbeitung, Hostingregion, E-Mail-Dienst und
+    Kartendienst prüfen. EU-Region allein garantiert keine DSGVO-Konformität.
+[ ] Nutzungsrechte der Originaldatenbank vor Veröffentlichung klären.
+[ ] FSI fachlich validieren; keine automatisierte Befallsdiagnose oder Fällfreigabe.
+
+DOKUMENTATION
+https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+https://supabase.com/docs/guides/database/postgres/row-level-security
+https://supabase.com/docs/guides/auth/passwords
+https://supabase.com/docs/guides/auth/managing-user-data
+https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys
+https://operations.osmfoundation.org/policies/tiles/
